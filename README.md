@@ -10,8 +10,6 @@ End-to-end body condition monitoring of individual dairy cows via joint detectio
 
 The research dataset is not publicly available. The format below can be used with your own data.
 
-`train.csv` lists the training images. The `test` command reads `test_gold.csv`, `reid_gallery.csv`, and `reid_query.csv`.
-
 ### 📁 Dataset Structure
 
 ```text
@@ -32,12 +30,11 @@ Dairy-Cow-Multi-Task-Dataset/
     └── reid_query.csv
 ```
 
-The manifest links the OBB, BCS, and ReID annotations. The ReID gallery reuses the 2,309 cow images in `test_gold/`, and each of those cows has three query images. Background images (164 in Train and 127 in Test) are used only for OBB detection.
+The ReID gallery reuses the 2,309 cow images in `test_gold/`, and each of those cows has three query images. Background images (164 in Train and 127 in Test) are used only for OBB detection.
 
 `manifest.csv` uses `sample_key,image_path,label_path,cow_id,bcs_score,sequence_id,frame_index`. Paths are relative to the dataset root. Split files list `sample_key`, and `reid_query.csv` also has `query_number` (1–3). OBB labels use DOTA quadrilaterals. Background label files are empty.
 
 ## 2️⃣ Results
-
 
 | Method | OBB mAP50:95 (%) | BCS accuracy (%) | BCS macro-F1 (%) | BCS within ±0.25 (%) | ReID Rank-1 (%) | ReID mAP (%) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
@@ -45,7 +42,7 @@ The manifest links the OBB, BCS, and ReID annotations. The ReID gallery reuses t
 
 ## 3️⃣ Code
 
-The code includes CQIE and PAIL, single-GPU training, inference, and evaluation for OBB, BCS, and ReID.
+The code includes CQIE and PAIL, single-GPU training, inference, and testing for OBB, BCS, and ReID.
 
 ### Setup
 
@@ -68,4 +65,4 @@ python -m cow_mtl infer --upstream upstream --checkpoint runs/toy/epoch_1.pth --
 python -m cow_mtl test --upstream upstream --checkpoint runs/toy/epoch_1.pth --data data/toy --device cpu --size 128 --out runs/toy/metrics.json
 ```
 
-The example checks training, inference, and evaluation on generated images. For your own data, follow the directory structure above and use the matching PyTorch and compiled MMCV builds for your CUDA version.
+The example checks training, inference, and testing on generated images. For your own data, follow the directory structure above and use the matching PyTorch and compiled MMCV builds for your CUDA version.
