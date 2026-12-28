@@ -1,0 +1,14 @@
+# Install PyTorch, torchvision and the matching compiled MMCV wheel first.
+numpy==1.26.4
+mmengine==0.10.7
+mmdet==3.3.0
+opencv-python==4.10.0.84
+matplotlib
+Pillow
+scipy
+shapely
+pycocotools
+terminaltables
+six
+einops
+timm
