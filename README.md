@@ -38,7 +38,7 @@ The manifest links the OBB, BCS, and ReID annotations. The ReID gallery reuses t
 
 ## 2️⃣ Results
 
-Results on the R5-14 test set, formed by merging the original validation and test splits. The 2,309 cow identities in this set are disjoint from the training identities. The same set was used for model selection.
+Results on the test set, formed by merging the original validation and test splits. The 2,309 cow identities in this set are disjoint from the training identities. The same set was used for model selection.
 
 | Method | OBB mAP50:95 (%) | BCS accuracy (%) | BCS macro-F1 (%) | BCS within ±0.25 (%) | ReID Rank-1 (%) | ReID mAP (%) |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
