@@ -8,7 +8,7 @@ End-to-end body condition monitoring of individual dairy cows via joint detectio
 
 ## 1️⃣ Data
 
-The dataset is not publicly available. To request access, email <xjwang@neau.edu.cn>.
+The dataset is publicly available. To request access, email <xjwang@neau.edu.cn>.
 
 ### 📁 Dataset Structure
 
